@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "a87170f5-ffe8-4c43-aaed-5f029f2ed5b2",
+    "name": "ReqRes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37826880",
+    "_collection_link": "https://go.postman.co/collection/37826880-a87170f5-ffe8-4c43-aaed-5f029f2ed5b2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_66e2a84972e044a380c51501df0ccc8b",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"eve.holt@reqres.in\",\r\n  \"password\": \"cityslicka\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.reqres.in/api/login",
+          "protocol": "https",
+          "host": [
+            "api",
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get resource",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.equal(200);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate response size\", function() {\r",
+              "    pm.expect(pm.response.text().length).to.be.above(100);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "pm.test(\"validate response size \", function () {\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(300 * 1024);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"validate response header\",function(){\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json; charset=utf-8\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_66e2a84972e044a380c51501df0ccc8b",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users?page=2",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsondate = pm.response.json();\r",
+              "\r",
+              "pm.collectionVariables.set(\"new_id\",\"jsondate.id\");\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.equal(201);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate response size\", function() {\r",
+              "    pm.expect(pm.response.text().length).to.be.above(100);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "pm.test(\"validate response size \", function () {\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(300 * 1024);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"validate response header\",function(){\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json; charset=utf-8\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "x-api-key",
+            "value": "reqres_66e2a84972e044a380c51501df0ccc8b",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\":\"Prabha\",\r\n\"job\":\"Tester\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/962",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "962"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.equal(200);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate response size\", function() {\r",
+              "    pm.expect(pm.response.text().length).to.be.above(100);\r",
+              "    console.log(\"test passed\");\r",
+              "});\r",
+              "pm.test(\"validate response size \", function () {\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(300 * 1024);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"validate response header\",function(){\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json; charset=utf-8\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "x-api-key",
+            "value": "reqres_66e2a84972e044a380c51501df0ccc8b",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\":\"Divya\",\r\n\"job\":\"software Tester\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/{{new_id}}",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{new_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Copy",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          },
+          {
+            "key": "x-api-key",
+            "value": "reqres_66e2a84972e044a380c51501df0ccc8b",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\":\"Prabhavathi\",\r\n\"job\":\"software Tester\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/962",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "962"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "new_id",
+      "value": ""
+    }
+  ]
+}
